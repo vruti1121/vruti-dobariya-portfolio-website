@@ -13,6 +13,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@property --bg{syntax:"<color>";inherits:true;initial-value:#f5f1ea}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#23201c}
+@property --muted{syntax:"<color>";inherits:true;initial-value:#6b655c}
+@property --line{syntax:"<color>";inherits:true;initial-value:rgba(35,32,28,.14)}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#c2455e}
+@property --name{syntax:"<color>";inherits:true;initial-value:#2e5a45}
+@property --name-shadow{syntax:"<color>";inherits:true;initial-value:#e9b949}
+@property --g1{syntax:"<color>";inherits:true;initial-value:#f4c95d}
+@property --g2{syntax:"<color>";inherits:true;initial-value:#9cc3e6}
+@property --g3{syntax:"<color>";inherits:true;initial-value:#f2a7b4}
+@property --lady{syntax:"<color>";inherits:true;initial-value:#d8473b}
 /* Layout: one screen. Top bar, one-line name, then the work (large) beside the background (small). */
 :root{
   --bg:#f5f1ea; --ink:#23201c; --muted:#6b655c; --line:rgba(35,32,28,.14); --accent:#c2455e;
@@ -20,6 +31,7 @@
   --name:#2e5a45; --name-shadow:#e9b949;
   --display:"Bagel Fat One","Cooper Black","Arial Rounded MT Bold",system-ui,sans-serif;
   --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  transition:--bg .55s ease,--ink .55s ease,--muted .55s ease,--line .55s ease,--accent .55s ease,--name .55s ease,--name-shadow .55s ease,--g1 .55s ease,--g2 .55s ease,--g3 .55s ease,--lady .55s ease;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -56,13 +68,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .page{position:relative;max-width:1180px;min-height:100dvh;margin:0 auto;padding:18px 24px 16px;display:flex;flex-direction:column;gap:clamp(12px,2.6vh,28px);container-type:inline-size}
 .bar{display:flex;justify-content:space-between;gap:16px;font:600 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .bar span:first-child{color:var(--accent)}
-.mode{display:grid;place-items:center;width:40px;height:40px;padding:0;color:var(--muted);background:none;border:0;border-radius:50%;cursor:pointer;opacity:.8;transition:transform .25s,opacity .2s,color .2s}
-.mode svg{grid-area:1/1;width:25px;height:25px;overflow:visible;will-change:transform,opacity;transition:transform .5s cubic-bezier(.5,0,.75,0),opacity .25s ease-in}
-.mode .moon{transform:none;opacity:1}
-.mode .sun{opacity:0;transform:scale(.2) rotate(-120deg)}
-.mode[data-show="sun"] .moon{opacity:0;transform:scale(.2) rotate(120deg)}
-.mode[data-show="sun"] .sun,.mode[data-show="moon"] .moon{opacity:1;transform:none;transition:transform .6s cubic-bezier(.34,1.56,.64,1) .12s,opacity .3s ease-out .12s}
-.theming,.theming *:not(h1):not(h1 *):not(.xmas):not(.xmas *){transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+.mode{position:relative;display:grid;place-items:center;width:40px;height:40px;padding:0;color:var(--muted);background:none;border:0;border-radius:50%;cursor:pointer;opacity:.8;transition:transform .25s,opacity .2s,color .2s}
+.mode svg{grid-area:1/1;width:26px;height:26px;overflow:visible;transition:transform .7s cubic-bezier(.34,1.4,.5,1);transform:rotate(-12deg)}
+.mode[data-show="sun"] svg{transform:none}
+.mode .body,.mode .bm{cx:12px;cy:12px;r:8.4px;transition:r .6s cubic-bezier(.4,0,.2,1),cx .6s cubic-bezier(.4,0,.2,1),cy .6s cubic-bezier(.4,0,.2,1)}
+.mode .cut,.mode .cc{cx:13.9px;cy:10.1px;r:7.8px;transition:r .6s cubic-bezier(.4,0,.2,1),cx .6s cubic-bezier(.4,0,.2,1),cy .6s cubic-bezier(.4,0,.2,1)}
+.mode[data-show="sun"] .body,.mode[data-show="sun"] .bm{r:4.2px}
+.mode[data-show="sun"] .cut,.mode[data-show="sun"] .cc{cx:12px;cy:12px;r:0px}
+.mode .rays{transform-box:view-box;transform-origin:12px 12px;transform:rotate(-120deg) scale(0);opacity:0;transition:transform .65s cubic-bezier(.34,1.5,.5,1),opacity .3s ease}
+.mode[data-show="sun"] .rays{transform:none;opacity:1;transition-delay:.12s,.12s}
 .mode:active{transform:rotate(25deg) scale(.92)}
 .mode:hover{color:var(--ink);opacity:1;transform:rotate(-8deg)}
 .mode:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -72,6 +86,13 @@ h1 span{display:inline-block}
 h1 span:nth-child(odd){rotate:-4deg;translate:0 .03em}
 h1 span:nth-child(3n){rotate:5deg;translate:0 -.04em}
 h1 span:nth-child(4n){rotate:-2deg;translate:0 .06em}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:3}::view-transition-new(root){z-index:2}
+:root.vt{transition:none}
+:root.vt .xmas,:root.vt h1 span{animation-play-state:paused}
+@keyframes sway{0%,100%{transform:none}50%{transform:translateY(-.018em) rotate(1.6deg)}}
+h1 span{animation:sway 3.2s ease-in-out infinite}
+
 .cols{display:grid;grid-template-columns:1.85fr 1fr;gap:clamp(24px,5vw,72px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(14px,2.2vh,24px)}
 .work{display:flex;flex-direction:column;gap:10px}
 .work p{margin:0;font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.5;max-width:72ch;text-wrap:pretty}
@@ -114,7 +135,7 @@ mark{color:inherit;padding:0 .1em;border-radius:4px;
     </section>
 
     <section class="about" aria-label="Background">
-      <p>Born in Bhavnagar, raised in Surat. A computer engineer by training, with statistics and data science underneath.</p>
+      <p>I was born in Bhavnagar and grew up in Surat. I studied computer engineering, along with statistics and data science.</p>
       <div class="pub">
         <h2>Publication</h2>
         <a href="https://ieeexplore.ieee.org/document/10459177">Paper on explainable AI, IEEE Xplore ↗</a>
@@ -170,13 +191,27 @@ mark{color:inherit;padding:0 .1em;border-radius:4px;
 (function(){var b=document.getElementById('mode'),r=document.documentElement;
 function cur(){return r.getAttribute('data-theme')==='dark'?'dark':'light'}
 var A='fill="none" stroke="currentColor" stroke-width="1.2"';
-b.innerHTML='<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.6 6.6 0 0 0 10.1 10.1Z" '+A+' stroke-linejoin="round"/></svg>'+
-'<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" '+A+'/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6" '+A+' stroke-linecap="round"/></svg>';
+b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="cut" fill="#000"/></mask><clipPath id="cp"><circle class="bm"/></clipPath></defs>'+
+'<circle class="body" '+A+' mask="url(#mk)"/><g clip-path="url(#cp)"><circle class="cc" '+A+'/></g>'+
+'<g class="rays" '+A+' stroke-linecap="round"><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></g></svg>';
 function paint(){var d=cur()==='dark';b.setAttribute('data-show',d?'sun':'moon');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
 try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')r.setAttribute('data-theme',s)}catch(e){}
 paint();
 function apply(n){r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}paint()}
-b.addEventListener('click',function(){r.classList.add('theming');apply(cur()==='dark'?'light':'dark');clearTimeout(window.__t);window.__t=setTimeout(function(){r.classList.remove('theming')},600)});
+var rm=matchMedia('(prefers-reduced-motion:reduce)');
+Array.prototype.forEach.call(document.querySelectorAll('h1 span'),function(e,i){e.style.animationDelay=(i*.23)+'s'});
+function pts(x,y,rad,ph){var p=[],N=56;for(var i=0;i<N;i++){var a=i/N*6.2832,rr=rad*(1+.06*Math.sin(3*a+ph)+.035*Math.sin(5*a-ph*1.4)+.02*Math.sin(9*a+ph*2));p.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr])}return p}
+function blob(x,y,rad,ph){return 'polygon('+pts(x,y,rad,ph).map(function(q){return q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px'}).join(',')+')'}
+function hole(x,y,rad,ph){var W=innerWidth+60,H=innerHeight+60;return 'path(evenodd,"M-60 -60H'+W+'V'+H+'H-60Z M'+pts(x,y,Math.max(rad,.5),ph).map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' L')+'Z")'}
+b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';
+  if(!document.startViewTransition||rm.matches){apply(n);return}
+  var back=n==='light',k=b.getBoundingClientRect(),x=k.left+k.width/2,y=k.top+k.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*1.18;
+  r.classList.add('vt');
+  var t=document.startViewTransition(function(){apply(n)});
+  t.ready.then(function(){var f=[],M=30;for(var i=0;i<M;i++){var u=i/(M-1),e=back?1-(u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2):1-Math.pow(1-u,3.2);f.push({clipPath:back?blob(x,y,R*e,u*4):hole(x,y,R*e,u*4)})}
+    r.animate(f,{duration:back?820:980,easing:'linear',fill:'forwards',pseudoElement:'::view-transition-old(root)'})}).catch(function(){});
+  var done=function(){r.classList.remove('vt')};t.finished.then(done,done);
+});
 
 })();
 </script>
