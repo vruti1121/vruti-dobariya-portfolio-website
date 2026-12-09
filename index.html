@@ -22,9 +22,6 @@
   --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#17151a; --ink:#efe9df; --muted:#a39d93; --line:rgba(239,233,223,.14); --accent:#f28ca0; --name:#efe9df; --name-shadow:#b0607a;
-  --name:#efe9df; --name-shadow:#b0607a; --g1:#c49a3a; --g2:#4f78a3; --g3:#b0607a; --bee:#e0b347; --lady:#e05a4c; --wing:#7f92d6; --leaf:#5f7d55; --grain:.2; --grain-mode:screen; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#17151a; --ink:#efe9df; --muted:#a39d93; --line:rgba(239,233,223,.14); --accent:#f28ca0; --name:#efe9df; --name-shadow:#b0607a;
   --name:#efe9df; --name-shadow:#b0607a; --g1:#c49a3a; --g2:#4f78a3; --g3:#b0607a; --bee:#e0b347; --lady:#e05a4c; --wing:#7f92d6; --leaf:#5f7d55; --grain:.2; --grain-mode:screen; color-scheme:dark}
@@ -60,7 +57,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .bar{display:flex;justify-content:space-between;gap:16px;font:600 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .bar span:first-child{color:var(--accent)}
 .mode{display:grid;place-items:center;width:40px;height:40px;padding:0;color:var(--muted);background:none;border:0;border-radius:50%;cursor:pointer;opacity:.8;transition:transform .25s,opacity .2s,color .2s}
-.mode svg{width:25px;height:25px;overflow:visible}
+.mode svg{grid-area:1/1;width:25px;height:25px;overflow:visible;will-change:transform,opacity;transition:transform .5s cubic-bezier(.5,0,.75,0),opacity .25s ease-in}
+.mode .moon{transform:none;opacity:1}
+.mode .sun{opacity:0;transform:scale(.2) rotate(-120deg)}
+.mode[data-show="sun"] .moon{opacity:0;transform:scale(.2) rotate(120deg)}
+.mode[data-show="sun"] .sun,.mode[data-show="moon"] .moon{opacity:1;transform:none;transition:transform .6s cubic-bezier(.34,1.56,.64,1) .12s,opacity .3s ease-out .12s}
+.theming,.theming *:not(h1):not(h1 *):not(.xmas):not(.xmas *){transition:background-color .45s ease,color .45s ease,border-color .45s ease}
 .mode:active{transform:rotate(25deg) scale(.92)}
 .mode:hover{color:var(--ink);opacity:1;transform:rotate(-8deg)}
 .mode:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -165,14 +167,17 @@ mark{color:inherit;padding:0 .1em;border-radius:4px;
   </svg>
 </main>
 <script>
-(function(){var b=document.getElementById('mode'),r=document.documentElement,q=matchMedia('(prefers-color-scheme:dark)');
-function cur(){var t=r.getAttribute('data-theme');return t||(q.matches?'dark':'light')}
-var MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.6 6.6 0 0 0 10.1 10.1Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-var SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
-function paint(){var d=cur()==='dark';b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
+(function(){var b=document.getElementById('mode'),r=document.documentElement;
+function cur(){return r.getAttribute('data-theme')==='dark'?'dark':'light'}
+var A='fill="none" stroke="currentColor" stroke-width="1.2"';
+b.innerHTML='<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.6 6.6 0 0 0 10.1 10.1Z" '+A+' stroke-linejoin="round"/></svg>'+
+'<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" '+A+'/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6" '+A+' stroke-linecap="round"/></svg>';
+function paint(){var d=cur()==='dark';b.setAttribute('data-show',d?'sun':'moon');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
 try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')r.setAttribute('data-theme',s)}catch(e){}
 paint();
-b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}paint()});
+function apply(n){r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}paint()}
+b.addEventListener('click',function(){r.classList.add('theming');apply(cur()==='dark'?'light':'dark');clearTimeout(window.__t);window.__t=setTimeout(function(){r.classList.remove('theming')},600)});
+
 })();
 </script>
 </body>
