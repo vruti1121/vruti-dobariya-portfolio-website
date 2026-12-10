@@ -37,7 +37,7 @@
 }
 :root[data-theme="dark"]{
   --bg:#17151a; --ink:#efe9df; --muted:#a39d93; --line:rgba(239,233,223,.14); --accent:#f28ca0; --name:#efe9df; --name-shadow:#b0607a;
-  --name:#efe9df; --name-shadow:#b0607a; --g1:#c49a3a; --g2:#4f78a3; --g3:#b0607a; --bee:#e0b347; --lady:#e05a4c; --wing:#7f92d6; --leaf:#5f7d55; --grain:.2; --grain-mode:screen; color-scheme:dark}
+  --g1:#c49a3a; --g2:#4f78a3; --g3:#b0607a; --bee:#e0b347; --lady:#e05a4c; --wing:#7f92d6; --leaf:#5f7d55; --grain:.2; --grain-mode:screen; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:var(--grain);mix-blend-mode:var(--grain-mode);
@@ -108,6 +108,12 @@ h1 span:last-child{position:relative}
 h1 span{animation:sway 3.2s ease-in-out infinite}
 
 .cols{display:grid;grid-template-columns:1.85fr 1fr;gap:clamp(24px,5vw,72px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(14px,2.2vh,24px)}
+.cols{position:relative}
+.chim .o{stroke:var(--ink);stroke-opacity:.68;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chim .o:not([fill]){fill:none}
+.chim{position:absolute;right:clamp(8px,6%,90px);top:1px;width:clamp(130px,12vw,170px);height:auto;transform:translateY(-100%);pointer-events:none;overflow:visible;transition:opacity .45s ease}
+:root[data-theme="dark"] .chim{opacity:0}
+.sf .chim{filter:url(#sketch);-webkit-mask-image:var(--gm);mask-image:var(--gm);-webkit-mask-size:300px 300px;mask-size:300px 300px}
 .work{display:flex;flex-direction:column;gap:10px}
 .work p{margin:0;font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.5;max-width:72ch;text-wrap:pretty}
 mark{color:inherit;padding:0 .1em;border-radius:4px;
@@ -131,6 +137,7 @@ mark{color:inherit;padding:0 .1em;border-radius:4px;
   h1{display:flex;flex-wrap:wrap;font-size:min(20cqi,13vh);line-height:.98;padding:.26em .15em .4em .12em;margin:-.26em -.15em -.4em -.12em;filter:url(#wobble);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 0 0 0 -1.9'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 0 0 0 -1.9'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");-webkit-mask-size:300px 300px;mask-size:300px 300px}
   h1 span:nth-child(6){flex-basis:100%;height:0;overflow:hidden}
   .cols{grid-template-columns:1fr;gap:18px;padding-top:16px}
+  .chim{width:66px;right:0}
   .work{gap:14px}
   .work p{font-size:.98rem;line-height:1.55}
   .work .lead{font-size:1.2rem;line-height:1.3}
@@ -144,6 +151,13 @@ mark{color:inherit;padding:0 .1em;border-radius:4px;
   <h1 aria-label="Vruti Dobariya"><span aria-hidden="true">V</span><span aria-hidden="true">r</span><span aria-hidden="true">u</span><span aria-hidden="true">t</span><span aria-hidden="true">i</span><span aria-hidden="true">&nbsp;</span><span aria-hidden="true">D</span><span aria-hidden="true">o</span><span aria-hidden="true">b</span><span aria-hidden="true">a</span><span aria-hidden="true">r</span><span aria-hidden="true">i</span><span aria-hidden="true">y</span><span aria-hidden="true"><svg class="hat" viewBox="-4 -4 74 56" aria-hidden="true" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.3" stroke-linejoin="round"><path d="M9 38C11 20 25 8 41 8C51 8 58 15 61 28C57 34 55 36 53 38Z" fill="var(--lady)"/><rect x="3" y="33" width="55" height="13" rx="6.5" fill="#fffaf2"/><circle cx="61" cy="28" r="6" fill="#fffaf2"/></svg>a</span></h1>
 
   <div class="cols">
+    <svg class="chim" viewBox="-6 -22 124 118" aria-hidden="true">
+    <path class="o" d="M44 40C44 24 70 24 70 40Z" fill="var(--lady)"/>
+    <path class="o" d="M46 34L30 14M68 34L86 12" stroke-width="3.2"/><rect class="o" x="84" y="-2" width="16" height="14" fill="var(--g1)" transform="rotate(10 92 5)"/><path class="o" d="M92 -2V12M84 5H100" stroke-width="1.5" transform="rotate(10 92 5)"/>
+    <circle class="o" cx="57" cy="16" r="10" fill="#f6d2b6"/><path class="o" d="M48 18C48 33 66 33 66 18C62 23 52 23 48 18Z" fill="#fffaf2"/><circle cx="53.5" cy="15" r="1.2" fill="var(--ink)"/><circle cx="60.5" cy="15" r="1.2" fill="var(--ink)"/><path class="o" d="M47 12C48 -2 60 -6 70 2L65 10C60 8 52 8 47 12Z" fill="var(--lady)"/><circle class="o" cx="71" cy="2" r="3.6" fill="#fffaf2"/><path class="o" d="M46 12C52 9 60 9 67 11" stroke-width="3.6" stroke="#fffaf2"/>
+    <rect class="o" x="28" y="38" width="58" height="9" rx="2" fill="#8a4a38"/><rect class="o" x="33" y="47" width="48" height="48" fill="#c0674a"/><path class="o" d="M33 59H81M33 71H81M33 83H81M49 47V59M65 59V71M49 71V83M65 83V95" stroke-width="1.2"/>
+    <path d="M30 38c5-6 12-6 17-1c4-5 12-5 16 0c4-5 12-4 16 1" fill="#fffaf2" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round"/>
+  </svg>
     <section class="work" aria-label="Work">
       <p class="lead">I build production-grade agentic systems for real users at real scale.</p>
       <p>I'm a full-stack AI engineer. For three years at <a href="https://rocket.new">Rocket</a> (formerly DhiWise), an AI platform that turned prompts into web and mobile apps, I took features from a rough idea all the way to something people used every day.</p>
