@@ -112,8 +112,9 @@ h1 span{animation:sway 3.2s ease-in-out infinite}
 
 .xmas .nose{animation:nose 3.6s ease-in-out infinite}
 @keyframes nose{0%,100%{fill:var(--lady);filter:none}50%{fill:#ff7d6a;filter:drop-shadow(0 0 3px #ff6a55)}}
-@media (hover:hover){
 h1 span{transition:scale .35s cubic-bezier(.34,1.9,.5,1)}
+h1 span.pop{scale:1.16}
+@media (hover:hover){
 h1 span:hover{scale:1.16}
 .work a,.about a{background:linear-gradient(color-mix(in srgb,var(--accent) 24%,transparent),color-mix(in srgb,var(--accent) 24%,transparent)) no-repeat 0 90%/0% .62em;transition:background-size .4s ease,color .2s}
 .work a:hover,.about a:hover{background-size:100% .62em}
@@ -253,6 +254,12 @@ b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';
 })();
 
 
+(function(){try{var h=document.querySelector('h1'),last=null,tm=new WeakMap();if(!h)return;
+function pop(e){if(!e||e===last)return;last=e;e.classList.add('pop');clearTimeout(tm.get(e));tm.set(e,setTimeout(function(){e.classList.remove('pop')},380))}
+function at(t){var el=document.elementFromPoint(t.clientX,t.clientY);return el&&el.closest&&el.closest('h1 span')}
+h.addEventListener('touchstart',function(e){last=null;pop(at(e.touches[0]))},{passive:true});
+h.addEventListener('touchmove',function(e){var s=at(e.touches[0]);if(s)pop(s)},{passive:true});
+h.addEventListener('touchend',function(){last=null},{passive:true})}catch(e){}})();
 </script>
 </body>
 </html>
