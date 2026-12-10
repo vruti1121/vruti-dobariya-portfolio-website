@@ -62,6 +62,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  9 0 0 0 -1.9" result="m"/>
       <feComposite in="d" in2="m" operator="in"/>
     </filter>
+    <filter id="sketch" x="-3%" y="-8%" width="106%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="2" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="3"/>
+    </filter>
     <filter id="wobble" x="-5%" y="-40%" width="110%" height="180%">
       <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="w"/>
       <feDisplacementMap in="SourceGraphic" in2="w" scale="5"/>
@@ -92,6 +96,7 @@ h1 span:nth-child(odd){rotate:-4deg;translate:0 .03em}
 h1 span:nth-child(3n){rotate:5deg;translate:0 -.04em}
 h1 span:nth-child(4n){rotate:-2deg;translate:0 .06em}
 h1 span:last-child{position:relative}
+.sf .xmas{filter:url(#sketch);-webkit-mask-image:var(--gm);mask-image:var(--gm);-webkit-mask-size:300px 300px;mask-size:300px 300px}
 .sf h1{filter:url(#wobble);-webkit-mask-image:var(--gm);mask-image:var(--gm);-webkit-mask-size:300px 300px;mask-size:300px 300px}
 .hat{position:absolute;left:.02em;top:.11em;width:.66em;height:auto;rotate:16deg;pointer-events:none;overflow:visible;transition:opacity .45s ease}
 :root[data-theme="dark"] .hat{opacity:0}
